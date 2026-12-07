@@ -4,6 +4,777 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
+<title>Website to Booking &middot; Edusport Travel</title>
+<style>
+:root{
+  --blue:#034EA1;
+  --blue-dark:#023B7A;
+  --blue-light:#E6F1FB;
+  --green:#009040;
+  --green-dark:#00702F;
+  --green-light:#EAF3DE;
+  --amber:#BA7517;
+  --amber-light:#FAEEDA;
+  --red:#A32D2D;
+  --red-light:#FCEBEB;
+  --grey:#5B6472;
+  --grey-light:#F1F3F5;
+  --accent:#3ED6A8;
+  --ink:#1F2937;
+  --sub:#5B6472;
+  --border:#E4E7EC;
+  --card:#FFFFFF;
+  --page:#F6F8FA;
+}
+*{box-sizing:border-box;}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--page);color:var(--ink);line-height:1.6;}
+.page-container{max-width:1040px;margin:20px auto;background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.wrap{padding:0 40px 60px;}
+.top-bar{background:var(--card);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:22px 40px;}
+.top-bar img{height:40px;width:auto;display:block;}
+.top-bar .tag{font-size:12px;color:var(--sub);text-transform:uppercase;letter-spacing:.08em;font-weight:700;}
+header.hero{background:var(--blue-dark);color:#fff;padding:44px 40px;}
+header.hero h1{margin:0 0 8px;font-size:32px;font-weight:700;}
+header.hero h1 .accent{color:var(--accent);}
+header.hero p{margin:0;font-size:15px;color:#C7D6E8;max-width:680px;}
+.lead-strip{background:var(--green);color:#fff;padding:16px 40px;font-size:14px;display:flex;align-items:center;gap:10px;}
+.lead-strip .icon{font-size:18px;flex-shrink:0;}
+.print-fab{position:fixed;top:20px;right:max(20px,calc((100vw - 1040px) / 2 + 20px));z-index:50;}
+.print-fab button{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-size:13px;color:var(--sub);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08);}
+section{margin-bottom:36px;padding-top:24px;}
+h2.section-title{font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--blue);margin:0 0 4px;font-weight:700;}
+h3.section-heading{font-size:22px;margin:0 0 14px;color:var(--ink);}
+h4.sub-heading{font-size:15px;margin:0 0 8px;color:var(--ink);}
+.lead-line{color:var(--sub);font-size:15px;margin:0 0 18px;max-width:740px;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px;}
+.grid{display:grid;gap:14px;}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));}
+.callout{border-radius:12px;padding:16px 18px;font-size:14px;display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;}
+.callout.blue{background:var(--blue-light);color:var(--blue-dark);}
+.callout.green{background:var(--green-light);color:var(--green-dark);}
+.callout.amber{background:var(--amber-light);color:#633806;}
+.callout.red{background:var(--red-light);color:var(--red);}
+.callout .icon{font-size:18px;flex-shrink:0;}
+.callout a{color:inherit;font-weight:700;}
+.tip-card .head{font-weight:700;font-size:14px;color:var(--blue-dark);margin-bottom:8px;}
+.tip-card p{font-size:13.5px;color:var(--sub);margin:0;}
+.tip-card p + p{margin-top:8px;}
+.tip-card a{color:var(--blue);font-weight:700;}
+footer{text-align:center;font-size:12px;color:var(--sub);padding:24px 0 10px;border-top:1px solid var(--border);margin-top:10px;}
+footer .brand{font-weight:700;color:var(--blue-dark);}
+code.inline{background:var(--grey-light);border-radius:4px;padding:1px 5px;font-size:12.5px;}
+
+/* Flow steps */
+.flow{display:flex;flex-direction:column;gap:0;}
+.flow-step{display:grid;grid-template-columns:32px 1fr;gap:14px;padding:14px 0;border-bottom:1px dashed var(--border);}
+.flow-step:last-child{border-bottom:none;}
+.flow-num{width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;}
+.flow-title{font-weight:700;font-size:14.5px;margin-bottom:3px;}
+.flow-detail{font-size:13.5px;color:var(--sub);}
+.sys-pill{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 9px;border-radius:100px;letter-spacing:.03em;text-transform:uppercase;margin-left:8px;vertical-align:middle;}
+.sys-pill.website{background:#EDE7F6;color:#5E35B1;}
+.sys-pill.fresh{background:var(--green-light);color:var(--green-dark);}
+.sys-pill.udms{background:var(--amber-light);color:#633806;}
+.sys-pill.amber{background:var(--amber-light);color:#633806;}
+.sys-pill.blue{background:var(--blue-light);color:var(--blue-dark);}
+.sys-pill.hold{background:var(--grey-light);color:var(--grey);}
+
+/* status mapping table */
+table.map{width:100%;border-collapse:collapse;font-size:13.5px;}
+table.map th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--sub);padding:8px 10px;border-bottom:2px solid var(--border);}
+table.map td{padding:10px;border-bottom:1px solid var(--border);vertical-align:top;}
+table.map tr:last-child td{border-bottom:none;}
+.stage-chip{display:inline-block;background:var(--blue-light);color:var(--blue-dark);font-size:12px;font-weight:700;padding:3px 10px;border-radius:100px;}
+.stage-chip.udms{background:var(--amber-light);color:#633806;}
+
+/* sequence anatomy example */
+.seq-example{border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+.seq-example .seq-head{background:var(--blue-light);padding:14px 18px;font-weight:700;color:var(--blue-dark);font-size:14.5px;}
+.seq-body{padding:18px;}
+.cond-block{background:var(--page);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:13px;}
+.cond-block .cond-label{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--sub);font-weight:700;margin-bottom:6px;}
+.cond-line{padding:3px 0;}
+.cond-and{color:var(--sub);font-size:11px;font-weight:700;margin:2px 0 2px 12px;}
+.step-row{display:grid;grid-template-columns:70px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px;}
+.step-row:last-child{border-bottom:none;}
+.step-day{font-weight:700;color:var(--blue-dark);font-size:12.5px;}
+.step-metric{font-size:11.5px;color:var(--sub);white-space:nowrap;}
+
+.jump-nav{background:var(--page);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin:24px 0 0;}
+.jump-nav .jn-label{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--sub);font-weight:700;margin-bottom:10px;}
+.jump-nav ol{margin:0;padding:0 0 0 20px;columns:2;column-gap:28px;}
+.jump-nav li{font-size:13.5px;margin-bottom:7px;break-inside:avoid;}
+.jump-nav a{color:var(--blue-dark);text-decoration:none;font-weight:600;}
+.jump-nav a:hover{text-decoration:underline;}
+.back-to-top{display:inline-block;font-size:12px;color:var(--sub);text-decoration:none;margin-top:2px;}
+.back-to-top:hover{color:var(--blue);}
+@media (max-width:640px){.jump-nav ol{columns:1;}.wrap{padding:0 20px 40px;}.top-bar,header.hero,.lead-strip{padding-left:20px;padding-right:20px;}}
+
+@media print{*{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;}.print-fab,.back-to-top{display:none;}.page-container{margin:0;box-shadow:none;border-radius:0;}.card,.callout,.seq-example{break-inside:avoid;}}
+</style>
+</head>
+<body>
+
+<div class="print-fab"><button onclick="window.print()">Print / Save PDF</button></div>
+
+<div class="page-container" id="top">
+
+<div class="top-bar">
+  <img src="data:image/webp;base64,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" alt="Edusport Travel and Tours">
+  <span class="tag">Website to Booking &middot; Master Guide</span>
+</div>
+
+<header class="hero">
+  <h1>From Website Enquiry <span class="accent">to Confirmed Booking</span></h1>
+  <p>How an enquiry moves from the Edusport website through Freshsales and into UDMS today: what's automated, what's still manual, and where we're headed.</p>
+</header>
+
+<div class="lead-strip"><span class="icon">&#128225;</span><span><b>Current state, not target state.</b> This guide documents how the systems work right now. Items marked <b>Planned</b>, <b>Coming soon</b> or <b>On hold</b> are not live yet. Updated December 2026.</span></div>
+
+<div class="wrap">
+<div class="jump-nav">
+  <div class="jn-label">Jump to a section</div>
+  <ol>
+    <li><a href="#the-funnel-end-to-end">The Funnel, End to End</a></li>
+    <li><a href="#leads-vs-customers">Leads vs Customers</a></li>
+    <li><a href="#how-enquiries-are-assigned">How Enquiries Are Assigned</a></li>
+    <li><a href="#step-1-website-to-freshsales">Step 1: Website to Freshsales</a></li>
+    <li><a href="#other-ways-an-enquiry-reaches-us">Other Ways An Enquiry Reaches Us</a></li>
+    <li><a href="#the-ai-bot-channel">The AI Bot Channel</a></li>
+    <li><a href="#capturing-the-moment">Capturing The Moment</a></li>
+    <li><a href="#step-2-working-the-enquiry-in-freshsales">Step 2: Working the Enquiry in Freshsales</a></li>
+    <li><a href="#customer-journeys">Customer Journeys</a></li>
+    <li><a href="#step-3-freshsales-to-udms">Step 3: Freshsales to UDMS</a></li>
+    <li><a href="#integration-projects">Integrations</a></li>
+    <li><a href="#enquiry-naming-convention">Enquiry Naming Convention</a></li>
+    <li><a href="#incentive-houses">Incentive Houses</a></li>
+    <li><a href="#reporting-and-lead-quality">Reporting &amp; Lead Quality</a></li>
+    <li><a href="#platform-and-fresh-limits">Platform &amp; Fresh Limits</a></li>
+    <li><a href="#planning-and-operations">Planning &amp; Operations</a></li>
+    <li><a href="#related-team-guides">Related Team Guides</a></li>
+  </ol>
+</div>
+
+<section id="the-funnel-end-to-end">
+  <h2 class="section-title">The Funnel, End to End</h2>
+  <h3 class="section-heading">Three systems, one journey</h3>
+  <p class="lead-line">An enquiry starts on the Edusport website, lives and gets worked in Freshsales, and gets quoted and fulfilled in UDMS. Today these three systems are connected by a mix of automation (Zapier, workflows, the webhook app) and manual effort (an agent keying a reference number across).</p>
+  <div class="grid grid-3">
+    <div class="card"><div class="tip-card">
+      <div class="head">1. Website <span class="sys-pill website">Zapier</span></div>
+      <p>Enquiry forms are zapped straight into Freshsales as a new Enquiry.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">2. Freshsales <span class="sys-pill fresh">CRM</span></div>
+      <p>The Enquiry is auto-assigned by sport, worked through the pipeline, and Sequences and Workflows run.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">3. UDMS <span class="sys-pill udms">Booking</span></div>
+      <p>Quote is built, booking is accepted and fulfilled. The reference is manually linked back to Freshsales today.</p>
+    </div></div>
+  </div>
+  <div class="callout blue" style="margin-top:14px;"><span class="icon">&#128222;</span><span>The website isn't the only door in. Phone, email, chat, WhatsApp and social all land in Freshsales too, each with its own integration, covered in <a href="#other-ways-an-enquiry-reaches-us">Other Ways An Enquiry Reaches Us</a>.</span></div>
+  <a class="back-to-top" href="#top">&uarr; Back to top</a>
+</section>
+
+<section id="leads-vs-customers">
+  <h2 class="section-title">Leads vs Customers</h2>
+  <h3 class="section-heading">Where the line actually sits</h3>
+  <div class="callout blue"><span class="icon">&#128100;</span><span><b>Anyone with an Enquiry is a Customer.</b> A Lead is someone who has only ever signed up to the newsletter, nothing more. The moment a real enquiry exists, they're a Customer, not a Lead. Anyone who goes into Fresh must have a customer profile.</span></div>
+  <a class="back-to-top" href="#top">&uarr; Back to top</a>
+</section>
+
+<section id="how-enquiries-are-assigned">
+  <h2 class="section-title">How Enquiries Are Assigned</h2>
+  <h3 class="section-heading">Auto-assignment groups by sport</h3>
+  <p class="lead-line">Edusport runs B2B and B2C enquiries through the same pipeline with a small team. Since October 2026, enquiries are auto-assigned through groups based on sport, so each enquiry goes to the people who sell that sport best. Ownership sits on the Enquiry, never on the Contact.</p>
+  <div class="grid grid-2">
+    <div class="card"><div class="tip-card">
+      <div class="head">Sport groups</div>
+      <p>Rugby, Football, F1, MotoGP, Tennis, Adventure Travel, Cricket and Olympic Games enquiries each go to their own group.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Catch-all rule</div>
+      <p>Everything else goes to "All Enquiries excluding: Rugby, Football, F1, MotoGP, Tennis, Adventure Travel, Cricket &amp; Olympic Games", which uses the Full Team territory.</p>
+    </div></div>
+  </div>
+  <div class="callout blue" style="margin-top:14px;"><span class="icon">&#127965;&#65039;</span><span><b>Leave and out of office.</b> When someone is on leave, they're removed from their auto-assignment groups so they stop receiving new enquiries, then added back when they return. Groups can be edited as people move around. See <a href="https://robshammond-dot.github.io/Edusport-AutoAssignment/">Auto Assignment Groups</a>.</span></div>
+  <a class="back-to-top" href="#top">&uarr; Back to top</a>
+</section>
+
+<section id="step-1-website-to-freshsales">
+  <h2 class="section-title">Step 1: Website to Freshsales</h2>
+  <h3 class="section-heading">How an enquiry is born</h3>
+  <div class="card">
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <div><div class="flow-title">Enquiry submitted on the Edusport website</div><div class="flow-detail">Captured via web form. Reference: <a href="https://www.edusport.co.za/" style="color:var(--blue);">edusport.co.za</a></div></div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <div><div class="flow-title">Zapier sends it straight into Freshsales</div><div class="flow-detail">Creates the Enquiry (Deal) record automatically. Form answers (event, dates, travellers, flights and so on) come through as fields, so follow-up emails don't need to re-ask what the form already captured.</div></div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <div><div class="flow-title">No Contact owner step</div><div class="flow-detail">There is no "who owns this contact" step. Ownership lives on the Enquiry, never the Contact.</div></div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">4</div>
+        <div><div class="flow-title">The Enquiry is auto-assigned</div><div class="flow-detail">Routed to the right sport group, see <a href="#how-enquiries-are-assigned" style="color:var(--blue);">How Enquiries Are Assigned</a>.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="callout blue" style="margin-top:14px;"><span class="icon">&#128172;</span><span>WhatsApp is also a website enquiry channel. Visitors who enquire this way go through Blitzbot first, see <a href="#the-ai-bot-channel">The AI Bot Channel</a>.</span></div>
+
+  <h4 class="sub-heading" style="margin-top:22px;">Enquiry Forms</h4>
+  <p class="lead-line">Four forms are live today, feeding scoring alongside everything else on the contact.</p>
+  <div class="grid grid-3">
+    <div class="card"><div class="tip-card">
+      <div class="head">1. General Enquiry <span class="sys-pill fresh">live</span></div>
+      <p>The customer fills in every field manually, nothing pre-populates.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">2. Event Enquiry <span class="sys-pill fresh">live</span></div>
+      <p>Event details and dates pull through automatically.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">3. Package Enquiry <span class="sys-pill fresh">live</span></div>
+      <p>Event details plus package-specific dates and links pull through. The package is stored in Fresh, but doesn't update if the client changes package later, that relies on the consultant.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">4. Rugby World Cup Form <span class="sys-pill fresh">live</span></div>
+      <p>Links to UDMS to produce an Auto Quote for RWC 2027. Client replies to the auto quote are matched back to the customer, see <a href="#integration-projects">Integrations</a>.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Waitlist Form <span class="sys-pill hold">on hold</span></div>
+      <p>Not going ahead at this stage, waitlist numbers are too small to warrant it. We'll look at it in 2027 for select events, once we define what that looks like.</p>
+    </div></div>
+  </div>
+  <a class="back-to-top" href="#top">&uarr; Back to top</a>
+</section>
+
+<section id="other-ways-an-enquiry-reaches-us">
+  <h2 class="section-title">Other Ways An Enquiry Reaches Us</h2>
+  <h3 class="section-heading">Phone, email, chat, WhatsApp and social</h3>
+  <p class="lead-line">The website form is the automated front door, but a large share of enquiries come in through other channels. Each is wired into Freshsales differently.</p>
+
+  <div class="grid grid-2">
+    <div class="card"><div class="tip-card">
+      <div class="head">Phone <span class="sys-pill fresh">Ditronics</span></div>
+      <p>When a known number calls Edusport, the Ditronics integration pops that customer's Freshsales profile automatically. If the number isn't known, a blank profile pops instead, and the agent builds it live during the call. See <a href="https://robshammond-dot.github.io/EdusportPhoneCalls/">On The Line</a> for call handling.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Email <span class="sys-pill website">enquiries@edusport.co.za</span></div>
+      <p><b>Known clients:</b> emails to enquiries@edusport.co.za are added to the client's record as notes.</p>
+      <p><b>New enquiries:</b> the agent forwards the email to new.enquiries@edusport.co.za. This creates an enquiry with the name and customer type, which is then auto-assigned. The consultant completes the rest of the details.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Website Chat <span class="sys-pill fresh">Freshchat</span></div>
+      <p>A chat widget pops up on the site after 20 seconds and is routed through Blitzbot first. When a chat is a real enquiry, the agent resolves it as <b>New Enquiry</b>, which creates the Enquiry in Freshsales automatically, no manual capture needed.</p>
+      <p>If more client info comes in afterwards, reopen the chat, add the details and close it with the <b>Added More Info to Enquiry</b> label (not New Enquiry again, and not Follow Up).</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Chat labels</div>
+      <p><b>New Enquiry:</b> anyone asking about a trip. <b>Information Request:</b> for example how do I pay, how does this work. <b>Follow Up:</b> for example I haven't heard from my consultant. Also <b>Feedback</b>, <b>Compliment</b> and <b>Complaint</b>. Complaints are escalated to Melissa or Bruce.</p>
+      <p>Chats are never deleted unless they're spam, because they stay on the customer record in Freshsales as history.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">WhatsApp <span class="sys-pill amber">under review</span></div>
+      <p>Timelines AI stores WhatsApp Business conversations in Freshsales under Notes. For it to work: the customer is opted in (done inside Freshsales, which also adds the WhatsApp subscription), the number is in <code class="inline">+27</code> format, and the contact already exists in Freshsales. Consultants use their own handsets with Edusport-owned eSIMs.</p>
+      <p>The consultant WhatsApp setup is being reviewed: the business is evaluating ChatReach against running a WhatsApp chat team in Freshchat.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Social <span class="sys-pill amber">via Blitzbot</span></div>
+      <p>Enquiries also come in through social platforms, funnelled through Blitzbot. This channel is weaker-performing, particularly around competitions, see <a href="#the-ai-bot-channel">The AI Bot Channel</a>.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Consultation bookings <span class="sys-pill blue">Microsoft Bookings</span></div>
+      <p>The "Edusport Consultation" Bookings page lets clients book a call. Clients can choose their consultant, and there's a 10-minute buffer after each call. Customer replies go to enquiries@edusport.co.za. Consultants are being added to the service in stages.</p>
+      <p>How the Bookings link appears in Freshsales emails hasn't been agreed yet. See the <a href="https://robshammond-dot.github.io/Edusport-MicrosoftBookings/">Consultation Bookings Guide</a>.</p>
+    </div></div>
+  </div>
+  <a class="back-to-top" href="#top">&uarr; Back to top</a>
+</section>
+
+<section id="the-ai-bot-channel">
+  <h2 class="section-title">The AI Bot Channel</h2>
+  <h3 class="section-heading">Blitzbot: a channel of its own, alongside live chat</h3>
+  <p class="lead-line">Blitzbot runs on Freshchat and is deployed across all of Edusport's chat channels (website chat, WhatsApp and social). It uses Freddy AI Agent capacity, with 40 packs in place on a payment plan.</p>
+  <div class="grid grid-2">
+    <div class="card"><div class="tip-card">
+      <div class="head">How it's kept current</div>
+      <p>Blitzbot draws on a set of FAQs plus the Edusport website as a knowledge source, with the website content resynced periodically.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Out-of-office handling</div>
+      <p>Several workflows give the bot sensible behaviour outside business hours.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Known issues <span class="sys-pill amber">with Freshworks</span></div>
+      <p>Voice notes go unactioned (the bot says it doesn't understand and doesn't hand over). Clients asking for WhatsApp are pushed to give an email instead of being handed over. Some chats are auto-resolved that staff would normally pick up.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Chat monitoring <span class="sys-pill hold">temporary</span></div>
+      <p>While the bot is being fixed, Paige checks 07:00 to 11:00 and Sane from 11:00. Both shifts cover the <b>AI Agents &amp; Chatbots Conversations</b> box and the <b>Resolved</b> box. Flag chat issues by tagging Robyn and Bruce.</p>
+    </div></div>
+  </div>
+  <div class="callout red" style="margin-top:14px;"><span class="icon">&#9888;&#65039;</span><span><b>Standing requirement:</b> any competition run on social must have its entry mechanism connected directly to Fresh by the Digital team, see <a href="#planning-and-operations">Planning &amp; Operations</a>. Not doing this loses entrant data or costs hours of manual import.</span></div>
+  <div class="callout blue"><span class="icon">&#128172;</span><span><b>Proactive re-engagement.</b> Once WhatsApp's 24-hour session window closes, only pre-approved templates can be sent. The first proactive message targets the weekend, when the office is closed and the window lapses. Proactive outreach messages for auto-resolved chats are next.</span></div>
+  <a class="back-to-top" href="#top">&uarr; Back to top</a>
+</section>
+
+<section id="capturing-the-moment">
+  <h2 class="section-title">Capturing The Moment</h2>
+  <h3 class="section-heading">Bon Voyage, Welcome Home and Stockpress</h3>
+  <p class="lead-line">Bon Voyage and Welcome Home emails go out from date-based Freshsales workflows, one per sport (for example "Bon Voyage - Tennis"), using Email Templates. Bon Voyage carries the Stockpress photo link so travellers get the photo ask before they go, and photos feed into <a href="https://edusport.stockpress.co/" style="color:var(--blue);font-weight:700;">Stockpress</a>.</p>
+  <div class="grid grid-2">
+    <div class="card"><div class="tip-card">
+      <div class="head">Booking journey events</div>
+      <p>Events with their own booking journey get their own Bon Voyage template and are excluded from the general sport one (for example Wimbledon is excluded from Bon Voyage - Tennis). A customer booked on two events can get two Bon Voyage emails.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">WhatsApp feedback</div>
+      <p>After travel, a Freshmarketer journey uses a Meta utility template on the Fresh WhatsApp numbers to ask clients for feedback and photos via Stockpress, see <a href="#customer-journeys">Customer Journeys</a>.</p>
+    </div></div>
+  </div>
+  <a class="back-to-top" href="#top">&uarr; Back to top</a>
+</section>
+
+<section id="step-2-working-the-enquiry-in-freshsales">
+  <h2 class="section-title">Step 2: Working the Enquiry in Freshsales</h2>
+  <h3 class="section-heading">Pipeline stage drives everything else</h3>
+  <p class="lead-line">Sales Sequences only run at Contact level and can't use Enquiry fields, so Workflows mirror the Enquiry's pipeline stage onto the Contact's lifecycle stage. That's what lets Sequences react to Enquiry progress at all. Agent process is call first, then move the stage.</p>
+
+  <div class="grid grid-3">
+    <div class="card"><div class="tip-card">
+      <div class="head">Sequences</div>
+      <p>Used for Direct customers' quote follow-ups, set up per event (for example "UEFA Champions League Quote Follow Up - Direct"), because a Direct customer usually has one enquiry at a time. Sequences stop on reply.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Workflows</div>
+      <p>Travel agents get a weekly follow-up via workflows at Account level, since one agency has many enquiries. Bon Voyage and Welcome Home also run on workflows. Workflows can't stop on reply, only a stage change stops them.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Confirmed bookings</div>
+      <p><b>Deposit Paid</b> and <b>Won - Full payment received</b> are the confirmed-booking stages (money paid, cancellation applies). Moving an enquiry to either automatically creates an Operations task.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Auto-Close</div>
+      <p>Stale enquiries are closed automatically because of the high enquiry volume. It keeps the system tidy, and a high Auto-Close count for a consultant is a signal worth looking at.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Quote Parked</div>
+      <p>Parked enquiries should always have a future task with a recontact date.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Follow-up review <span class="sys-pill amber">January 2027</span></div>
+      <p>The full enquiry-to-booking follow-up process (Qualification Email, Consulting Follow-up, quote follow-ups and the email templates as a whole) is being reviewed in early 2027.</p>
+    </div></div>
+  </div>
+
+  <h4 class="sub-heading" style="margin-top:22px;">Worked example: a real Sales Sequence</h4>
+  <p class="lead-line" style="margin-bottom:12px;">How entry and exit conditions get built, using the UEFA Champions League Quote Follow Up sequence. Figures are a snapshot from when this guide was first written.</p>
+
+  <div class="seq-example">
+    <div class="seq-head">UEFA Champions League Quote Follow Up &middot; Direct &middot; Classic Sequence</div>
+    <div class="seq-body">
+      <div class="cond-block">
+        <div class="cond-label">Who enters (all conditions must match)</div>
+        <div class="cond-line">Status is in <b>Customer Quoting</b></div>
+        <div class="cond-and">AND</div>
+        <div class="cond-line">Customer Type is in <b>Direct</b></div>
+        <div class="cond-and">AND</div>
+        <div class="cond-line">Sport Type is in <b>Football</b></div>
+        <div class="cond-and">AND</div>
+        <div class="cond-line">Interested Event is in <b>UEFA Champions League</b></div>
+      </div>
+
+      <div class="step-row"><div class="step-day">DAY 3</div><div>Initial follow-up email</div><div class="step-metric">85 sent &middot; 84.7% opened &middot; 28.2% replied</div></div>
+      <div class="step-row"><div class="step-day">DAY 8</div><div>"Still thinking about..." (if no reply to Step 1)</div><div class="step-metric">42 sent &middot; 76.2% opened &middot; 9.5% replied</div></div>
+      <div class="step-row"><div class="step-day">DAY 13</div><div>Final call to confirm (if no reply to Step 1)</div><div class="step-metric">22 sent &middot; 72.7% opened &middot; 13.6% replied</div></div>
+
+      <div class="cond-block" style="margin-top:14px;">
+        <div class="cond-label">Who exits early (any condition removes them)</div>
+        <div class="cond-line">Customer replied to the email</div>
+        <div class="cond-line">Status moves to Booking and Payment, Booking and Payment follow up, Deposit Paid or later</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout red" style="margin-top:14px;"><span class="icon">&#9888;&#65039;</span><span><b>Follow-ups run on stage, not on reality.</b> Exit conditions only fire when the Enquiry's stage changes, so agents have to keep stages current. Real example: a customer was already booking on WhatsApp, but the Enquiry was still on Quoted, so the Quoted follow-ups kept going out. The only fix is the agent updating the stage.</span></div>
+  <a class="back-to-top" href="#top">&uarr; Back to top</a>
+</section>
+
+<section id="customer-journeys">
+  <h2 class="section-title">Customer Journeys</h2>
+  <h3 class="section-heading">Segments power almost everything customer-facing</h3>
+  <p class="lead-line">Every newsletter send runs off a segment. The same mechanism drives the Freshmarketer journeys below, each checking a segment or a customer field, then branching from there.</p>
+
+  <div class="grid grid-3">
+    <div class="card"><div class="tip-card">
+      <div class="head">New Subscriber Journey <span class="sys-pill fresh">live</span></div>
+      <p>Triggered by the General Prospects list. Checks the contact is Lead New and subscribed, sends a welcome email, waits 4 weeks, checks again and sends the next email, up to a third send.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Lost Journey <span class="sys-pill fresh">live</span></div>
+      <p>Direct and Corporate customers whose Status becomes Customer Lost, for most lost reasons. Waits 8 weeks, sends a win-back email, then repeats at 12-week intervals up to a fourth email. One generic journey, run by marketing. Splitting it by lost reason is a 2027 enhancement.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">WhatsApp Feedback &middot; Stockpress <span class="sys-pill fresh">live</span></div>
+      <p>One per sport. The contact is added to a sport-specific segment, a short delay runs, then a WhatsApp message asks for feedback and photos via Stockpress. Exits once delivery is confirmed.</p>
+    </div></div>
+  </div>
+
+  <h4 class="sub-heading" style="margin-top:22px;">Booking Journeys <span class="sys-pill fresh">live</span></h4>
+  <p class="lead-line">Emails between booking and travel, there to keep the dream alive. The Wimbledon 2027 pilot went live on 3 November 2026. See the <a href="https://robshammond-dot.github.io/EdusportBookingJourneyPilot/" style="color:var(--blue);font-weight:700;">Pilot Spotlight</a>.</p>
+  <div class="grid grid-2">
+    <div class="card"><div class="tip-card">
+      <div class="head">How it works</div>
+      <p>Six mailers plus the event's own Bon Voyage. Entry is Deposit Paid or Won - Full payment received, Customer Type Direct and Corporate only. The journey runs off a segment built on one reusable Booking Journey contact field.</p>
+      <p>Later mailers go on fixed dates rather than counting back from the Travel Departure Date, because that date can be overwritten by a new enquiry. Content is generic (no package merge fields) with a little destination flavour.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">What's next</div>
+      <p>British GP 2027 is in build, then Monaco GP 2027. Rugby World Cup is likely after that. In 2027 we'll decide which events are worth a booking journey.</p>
+      <p><b>Exception:</b> the Booking Journey field holds one value, so a customer booked on two events only gets one journey. Handle these by hand.</p>
+    </div></div>
+  </div>
+
+  <h4 class="sub-heading" style="margin-top:22px;">Waitlist Journey <span class="sys-pill hold">on hold</span></h4>
+  <p class="lead-line">Not going ahead at this stage, there are too few people on waitlists to warrant it. Waitlist requests come in through the normal enquiry process for now. We'll look at it in 2027 for select events, once we define what that looks like.</p>
+  <a class="back-to-top" href="#top">&uarr; Back to top</a>
+</section>
+
+<section id="step-3-freshsales-to-udms">
+  <h2 class="section-title">Step 3: Freshsales to UDMS</h2>
+  <h3 class="section-heading">Quoting and fulfilment happen in UDMS</h3>
+  <p class="lead-line">All booking creation and acceptance happens through UDMS. UDMS is connected to Freshsales through a mix of API sync and manual effort, not fully automated end to end today.</p>
+
+  <div class="card"><div class="tip-card">
+    <div class="head">What UDMS handles</div>
+    <p>Booking acceptance is collected through UDMS, and the booking is managed there once accepted. UDMS also has its own APIs connecting out to services beyond Freshsales.</p>
+  </div></div>
+
+  <h4 class="sub-heading" style="margin-top:18px;">Roughly how the statuses line up</h4>
+  <table class="map">
+    <tr><th>UDMS status</th><th>Roughly maps to (Freshsales)</th></tr>
+    <tr><td><span class="stage-chip udms">Quoted</span></td><td><span class="stage-chip">Quoted</span></td></tr>
+    <tr><td><span class="stage-chip udms">Quote Pending</span> <span style="color:var(--sub);font-size:12px;">(anything between quote and payment)</span></td><td><span class="stage-chip">Quoted</span> and <span class="stage-chip">Booking and Payment</span> <span style="color:var(--sub);font-size:12px;">(overlaps both, to some extent)</span></td></tr>
+  </table>
+  <div class="callout amber" style="margin-top:14px;"><span class="icon">&#9888;&#65039;</span><span>This mapping is approximate, not a confirmed one-to-one match. To be nailed down as part of the <a href="#udms-integration">UDMS integration</a>.</span></div>
+  <a class="back-to-top" href="#top">&uarr; Back to top</a>
+</section>
+
+<section id="integration-projects">
+  <h2 class="section-title">Integrations</h2>
+  <h3 class="section-heading">The webhook app, and UDMS next</h3>
+
+  <h4 class="sub-heading">Webhook App <span class="sys-pill fresh">live</span></h4>
+  <p class="lead-line">A Laravel application built by Synapse at <code class="inline">webhooks.edusport.co.za</code>. It receives webhooks from Fresh and Freshchat, processes the logic and updates Fresh via the API, keeping the load off the WordPress site. Because Fresh doesn't make email content available through its API or webhooks, the app reads email through Microsoft Graph (Edusport's MS365).</p>
+
+  <div class="grid grid-2">
+    <div class="card"><div class="tip-card">
+      <div class="head">Email enquiries</div>
+      <p>Known clients' emails to enquiries@edusport.co.za are added to their record as notes. New enquiries forwarded to new.enquiries@edusport.co.za become an Enquiry with name and customer type, then auto-assigned. See <a href="#other-ways-an-enquiry-reaches-us">Other Ways An Enquiry Reaches Us</a>.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">RWC 2027 auto-quote replies</div>
+      <p>Client replies to UDMS auto quotes are matched to the right customer and Enquiry, the UDMS quote reference and the client's request are added, and the assigned Sales Owner is notified by email.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Chat enquiries</div>
+      <p>When an agent resolves a chat as New Enquiry, Freshchat's webhook triggers the app to create the Enquiry, link it to the Contact and include the chat details. Existing Fresh workflows then handle assignment. Chat enquiries are named "Enquiry: {Event}".</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Enquiry &harr; Customer tag sync</div>
+      <p>Tagging an Enquiry tags the linked Customer at the same time, and removes it the same way, without overwriting the Customer's other tags.</p>
+    </div></div>
+  </div>
+
+  <h4 class="sub-heading" id="udms-integration" style="margin-top:26px;">UDMS &harr; Freshsales Integration <span class="sys-pill amber">coming soon</span></h4>
+  <p class="lead-line">The target design is 15 integration points. It isn't live yet, but the UDMS side has confirmed it can be done.</p>
+
+  <div class="grid grid-2">
+    <div class="card"><div class="tip-card">
+      <div class="head">Today &middot; Manual</div>
+      <p>Once an agent creates a quote in UDMS, they manually add the UDMS reference number to the matching Freshsales Enquiry.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Coming soon &middot; Automated</div>
+      <p>Once the reference is linked, 15 flows would run without agent input: status changes, quote and booking values, correspondence, travel dates, and two-way fields like customer name, email, sport type and event.</p>
+    </div></div>
+  </div>
+  <div class="callout blue" style="margin-top:14px;"><span class="icon">&#128203;</span><span>The full breakdown of all 15 flows lives in the <b>UDMS / Freshsales Integration Overview</b> document.</span></div>
+  <a class="back-to-top" href="#top">&uarr; Back to top</a>
+</section>
+
+<section id="enquiry-naming-convention">
+  <h2 class="section-title">Enquiry Naming Convention <span style="color:var(--green-dark);">&middot; Live</span></h2>
+  <h3 class="section-heading">"Enquiry: {Event}", however the Enquiry was created</h3>
+  <p class="lead-line">Enquiry Name is a free text field, so manually created enquiries used to be named however the agent liked. Naming is now handled automatically, split by whether a person creates the record.</p>
+
+  <div class="grid grid-2">
+    <div class="card"><div class="tip-card">
+      <div class="head">Automated channels <span class="sys-pill amber">webhook app &middot; Zapier</span></div>
+      <p>Chat enquiries are named by the webhook app (see <a href="#integration-projects">Integrations</a>). Website enquiries are named by Zapier.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Manual enquiries <span class="sys-pill fresh">native Fresh build</span></div>
+      <p>Phone and other manually created enquiries are named by a formula and workflow in Freshsales, covered below.</p>
+    </div></div>
+  </div>
+
+  <h4 class="sub-heading" style="margin-top:22px;">How the native build works</h4>
+  <div class="grid grid-2">
+    <div class="card"><div class="tip-card">
+      <div class="head">1. Two naming fields (pick one, never both)</div>
+      <p><b>Enquiry Naming Event:</b> single-select dropdown (132 choices, mirroring Sport Event Interested In) for general tournament or event enquiries.</p>
+      <p><b>Enquiry Naming Fixture:</b> single-select dropdown for when a specific fixture is known. Options already include the league, for example "EPL: Man City v Liverpool".</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">2. Enquiry Name Look-Up (formula)</div>
+      <p>Uses the fixture if one is chosen, otherwise the event:</p>
+      <p><code class="inline">if({{Deal.enquiry_naming_fixture}} == '', concat('Enquiry: ', {{Deal.enquiry_naming_event}}), concat('Enquiry: ', {{Deal.enquiry_naming_fixture}}))</code></p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">3. The workflow</div>
+      <p>Runs on Enquiry create or update, with two condition groups joined by OR:</p>
+      <p>Group 1: Enquiry Naming Event is not empty AND Source is not in Web.<br>Group 2: Enquiry Naming Fixture is not empty AND Source is not in Web.</p>
+      <p>Action: Update Name from the formula field.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Why two groups and no "Name is empty"</div>
+      <p>With one group, filling in Fixture on a record that already had an Event didn't re-trigger the update. And agents always type something into Name at creation, so a "Name is empty" condition would stop the workflow from ever firing. The workflow overwrites Name every time.</p>
+    </div></div>
+  </div>
+
+  <h4 class="sub-heading" style="margin-top:22px;">Formula gotchas worth remembering</h4>
+  <div class="cond-block">
+    <div class="cond-line">&bull; <b>Formula fields can't reference Multiselect fields.</b> Sport Event Interested In is Multiselect, so it doesn't appear in the picker. The single-select naming fields get around this.</div>
+    <div class="cond-line">&bull; <b>String literals need single quotes.</b> <code class="inline">'text'</code> works, <code class="inline">"text"</code> doesn't.</div>
+    <div class="cond-line">&bull; <b>concat() is a standalone function.</b> <code class="inline">concat('a','b')</code> works; <code class="inline">'a'.concat('b')</code> doesn't.</div>
+    <div class="cond-line">&bull; <b>Use == to compare inside if().</b> A single = isn't accepted as a condition.</div>
+    <div class="cond-line">&bull; <b>Insert fields via the picker.</b> Use Insert &rarr; Fields so the field drops in as a chip; hand-typed <code class="inline">{{Deal.field_name}}</code> isn't recognised.</div>
+  </div>
+
+  <div class="callout amber" style="margin-top:14px;"><span class="icon">&#128221;</span><span><b>New events:</b> when an event is added, update Sport Event Interested In and Enquiry Naming Event (and Enquiry Naming Fixture where relevant) together, so the lists don't drift apart. This is part of the <a href="#planning-and-operations">New Product / New Event Setup</a>.</span></div>
+  <a class="back-to-top" href="#top">&uarr; Back to top</a>
+</section>
+
+<section id="incentive-houses">
+  <h2 class="section-title">Incentive Houses</h2>
+  <h3 class="section-heading">B2B partners, set up like travel agents</h3>
+  <p class="lead-line">Incentive houses work like agents, so each one sits in Freshsales as an Account with its contacts linked. Incentive travel is a 2027 focus.</p>
+  <div class="grid grid-3">
+    <div class="card"><div class="tip-card">
+      <div class="head">Accounts <span class="sys-pill fresh">in place</span></div>
+      <p>All incentive houses (A and B lists) exist in Fresh as Accounts, with their contacts linked.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Details-check forms <span class="sys-pill amber">in progress</span></div>
+      <p>Two Fresh forms let incentive houses check their details: one for the main contact and one for general staff, to avoid confusion over who fills in what.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Mailer <span class="sys-pill amber">planned</span></div>
+      <p>An outreach mailer to incentive houses follows once details are confirmed.</p>
+    </div></div>
+  </div>
+  <a class="back-to-top" href="#top">&uarr; Back to top</a>
+</section>
+
+<section id="reporting-and-lead-quality">
+  <h2 class="section-title">Reporting &amp; Lead Quality</h2>
+  <h3 class="section-heading">What we measure, and what makes a good lead</h3>
+  <div class="grid grid-2">
+    <div class="card"><div class="tip-card">
+      <div class="head">Freshsales Analytics</div>
+      <p>Conversion dashboards per team member, with date filters that roll forward automatically so no one has to adjust them. Consultants are assessed on the full funnel (loss rate, win rate, pipeline), not raw lost count.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Qlik</div>
+      <p>Qlik is connected to Fresh, and Nicky's Qlik dashboards sit alongside Freshsales Analytics.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Contact scoring <span class="sys-pill fresh">running</span></div>
+      <p>Estimated Value, Weighted Value and Lead Score are running and the samples look right. We'll take a new sample at the end of March 2027 and decide from there. There's no timeline from Freshworks for Enquiry-level scoring, so we're not waiting for it. See <a href="https://robshammond-dot.github.io/EdusportFreshScoring/">Grid Positions</a>.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Lost reasons</div>
+      <p>Accurate Lost reasons show lead quality and market fit (for example too expensive, or too many last-minute requests because marketing went out late). Definitions are in the <a href="https://robshammond-dot.github.io/Edusport-LostReasons/">Lost Reasons Jargon Buster</a>.</p>
+    </div></div>
+  </div>
+  <div class="callout blue" style="margin-top:14px;"><span class="icon">&#128270;</span><span><b>Junk Lead</b> means not a travel enquiry at all (for example "I want to play for Bafana Bafana"). <b>Unqualified</b> means a real person very early in their journey, unsure about Edusport or what to book. Ticket-only requests are never Junk Leads.</span></div>
+  <a class="back-to-top" href="#top">&uarr; Back to top</a>
+</section>
+
+<section id="platform-and-fresh-limits">
+  <h2 class="section-title">Platform &amp; Fresh Limits</h2>
+  <h3 class="section-heading">Our Freshworks plan, and the limits we design around</h3>
+  <div class="grid grid-2">
+    <div class="card"><div class="tip-card">
+      <div class="head">Plan <span class="sys-pill amber">upgrade requested</span></div>
+      <p>Edusport is on Freshworks Pro and has requested the upgrade to Enterprise for January 2027. Enterprise adds a sandbox for testing and a higher API limit.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Limits we've hit on Pro</div>
+      <p>An unpublished segment cap (segments had to be deleted) and API call limits. Workflows are topped up with an add-on of 22 units, which is 220 workflows on top of the plan's own.</p>
+    </div></div>
+  </div>
+  <h4 class="sub-heading" style="margin-top:22px;">Fresh behaviour to design around</h4>
+  <div class="cond-block">
+    <div class="cond-line">&bull; <b>Sequences</b> run at Contact level only, can't use Enquiry fields, and stop on reply.</div>
+    <div class="cond-line">&bull; <b>Workflows</b> can use Enquiry fields, but can't stop on reply; only a stage change stops them.</div>
+    <div class="cond-line">&bull; <b>Journeys</b> can't use tags, Multiselect fields or Enquiry fields (including Sport Event Interested In), so journeys need Contact fields.</div>
+    <div class="cond-line">&bull; <b>Segments</b> only filter on Contact data, not Enquiry fields.</div>
+    <div class="cond-line">&bull; <b>Event years</b> live in tags on both the Enquiry and the Contact (for example Wimbledon27); Sport Event Interested In values carry no year.</div>
+    <div class="cond-line">&bull; <b>Workflow emails</b> use Email Templates; they can't use journey templates.</div>
+    <div class="cond-line">&bull; <b>Merge tags:</b> the first-name placeholder is <code class="inline">{{contact::first_name}}</code>.</div>
+    <div class="cond-line">&bull; <b>Pasted email code</b> must keep Fresh's own footer (company address and unsubscribe link) or Fresh won't accept it, and images need relinking after pasting.</div>
+  </div>
+  <a class="back-to-top" href="#top">&uarr; Back to top</a>
+</section>
+
+<section id="planning-and-operations">
+  <h2 class="section-title">Planning &amp; Operations</h2>
+  <h3 class="section-heading">How campaign timing and operations get managed</h3>
+  <div class="grid grid-2">
+    <div class="card"><div class="tip-card">
+      <div class="head">Micro Marketing Planner</div>
+      <p>Plans campaigns event by event, for every event. It's resource-heavy, but event dates, venues and releases sit outside Edusport's control, so tracking this closely keeps the team ahead of it.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Micro calendar</div>
+      <p>Tracks when campaign plans need to be ready, alongside the rest of the marketing and website workload (package loading, contracting, event releases).</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Fresh Operating Guide &amp; Tags</div>
+      <p>An internal spreadsheet with extensive reference detail. Its Fresh Tags tab holds the tags used to build campaign plans and to manage repeat travellers.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Competitions <span style="color:var(--red);font-weight:700;">standing requirement</span></div>
+      <p>Whenever a competition runs, the Digital team must connect the entry mechanism directly to Fresh, so entrant data isn't lost and no one spends hours on manual import.</p>
+    </div></div>
+  </div>
+
+  <h4 class="sub-heading" style="margin-top:22px;">New Product / New Event Setup Process</h4>
+  <p class="lead-line">What happens when a new sporting event or product gets requested: three phases, each with a named owner.</p>
+  <div class="grid grid-3">
+    <div class="card"><div class="tip-card">
+      <div class="head">1. Fresh Sales</div>
+      <p>New event identified and confirmed (Bruce) &rarr; added to Fresh Contacts and Enquiries, including the event and naming lists (Robyn/Kim) &rarr; email templates assessed and built if needed, covering Header, Footer, Content, General Communication, Follow Up 1/2/3, Bon Voyage and/or Welcome Home (Bruce, with Robyn) &rarr; marketing list updated (Bruce) &rarr; Tags set (Tegann) &rarr; Sales Sequences built for Follow Up 1/2/3, and Bon Voyage and/or Welcome Home workflows set up (Robyn) &rarr; decide whether the event gets a booking journey &rarr; Campaign plans built (Robyn) &rarr; checklist document updated (Robyn, with Bruce).</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">2. Website</div>
+      <p>New event added to the event form (Kim) &rarr; decide whether it goes on the website at all, and if so whether that's just the event or the full package too (Kim, Bruce).</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">3. UDMS</div>
+      <p>Add Sales Analysis 1 and Sales Analysis 2 for the new event or product.</p>
+    </div></div>
+  </div>
+
+  <div class="callout green" style="margin-top:14px;"><span class="icon">&#128203;</span><span><b>Operations Process Flow.</b> A web-based process flow for the operations team is being built, covering service delivery from confirmed booking to travel. Customer documents will sit in Freshsales as per-event templates, so the ops team doesn't need to edit anything.</span></div>
+
+  <h4 class="sub-heading" style="margin-top:22px;">Ops Day: Themes &amp; Decisions</h4>
+  <p class="lead-line">Raised and worked through in a dedicated Ops Day session. Some already have a decision, most still need planning and execution.</p>
+  <div class="grid grid-2">
+    <div class="card"><div class="tip-card">
+      <div class="head">Live Chat &amp; WhatsApp</div>
+      <p>An extra workflow is needed for combo enquiries and general health-checking. Proactive messages to be built out, starting with a first message. Timelines AI needs a survey to establish what's working. A WhatsApp "who goes where" mind map is needed.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">UDMS &amp; Maps <span style="color:var(--green-dark);font-weight:700;">decided</span></div>
+      <p>Child rates aren't captured in UDMS today, and agents need them to quote. Current sales maps are poor quality; the plan is proper PDF maps as a touchpoint document (or on the website if the content is evergreen).</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Consultant vs Operations Split</div>
+      <p>Booking form handling moves to Tegs: consultants stop owning booking forms, and Sane gets a new task for booking form details plus indemnity form checks. Tegs checks receipts against confirmations, Sane manages related info including e-SIM requests.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">e-SIM &amp; Merchandise <span style="color:var(--green-dark);font-weight:700;">decided</span></div>
+      <p>e-SIM via UDMS is a new process: bought, with Bruce approving near travel time. Customers use <a href="https://esim.edusport.co.za/">esim.edusport.co.za</a>. Merchandise for RWC still needs fleshing out (chat to Ashton), weighed against the relationship with Old School. Insurance, passport and visa steps still need mapping into the journeys.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Reconfirmations &amp; Enquiry Splitting</div>
+      <p>Booking reconfirmations stay with Sane; they can't be automated, though UDMS has a function that helps for third-party bookings. Plan: a property email template plus a reconfirmed-bookings log. Some enquiries were being split into two; naming conventions are being retrained to fix it.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Ticketing &amp; Transfers</div>
+      <p>Needs a ticketing how-to guide and a touchpoint document per event (booking info, distribution method). UDMS needs transfer times built in for private and shared transfers. Kick-off times (rugby, football) need loading into the Tariff product so Tegs doesn't load them per itinerary. The MotoGP ticket collection process still needs working out.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Supplier &amp; Ticketing Audit</div>
+      <p>A full audit and supplier matrix is needed: booking method, payment and ticketing process per supplier.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">Team Cross-Training &amp; Ops Cadence</div>
+      <p>Sane and Tegs to be trained to cover each other's work. Bruce and Mel to define ops responsibilities. Plan is a quarterly ops session to keep things moving.</p>
+    </div></div>
+  </div>
+  <a class="back-to-top" href="#top">&uarr; Back to top</a>
+</section>
+
+<section id="related-team-guides">
+  <h2 class="section-title">Related Team Guides</h2>
+  <h3 class="section-heading">Built alongside this documentation</h3>
+  <div class="grid grid-3">
+    <div class="card"><div class="tip-card">
+      <div class="head">&#128194; <a href="https://robshammond-dot.github.io/edusport-profiling/">Beyond the Booking</a></div>
+      <p>Six-pillar customer profiling guide for consultants working a profile.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">&#9742;&#65039; <a href="https://robshammond-dot.github.io/EdusportPhoneCalls/">On The Line</a></div>
+      <p>Phone etiquette playbook covering the Ditronics pop-up flow and call handling by caller type.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">&#127937; <a href="https://robshammond-dot.github.io/EdusportFreshScoring/">Grid Positions</a></div>
+      <p>Freshsales scoring guide: Estimated Value, Weighted Value and Lead Score.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">&#128218; <a href="https://robshammond-dot.github.io/Edusport-LostReasons/">Lost Reasons Jargon Buster</a></div>
+      <p>What each Lost reason means and when to use it.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">&#127934; <a href="https://robshammond-dot.github.io/EdusportBookingJourneyPilot/">Booking Journey Pilot Spotlight</a></div>
+      <p>The Wimbledon 2027 booking journey pilot.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">&#128706; <a href="https://robshammond-dot.github.io/EduSportVisaGuide/">Visa Guide</a></div>
+      <p>Visa reference for consultants.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">&#9201;&#65039; <a href="https://robshammond-dot.github.io/Edusport-SenseOfUrgency/">Sense of Urgency: Let's Vamoos</a></div>
+      <p>Team development module on acting quickly on time-sensitive enquiries, payments and complaints, while staying calm.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">&#128260; <a href="https://robshammond-dot.github.io/Edusport-AutoAssignment/">Auto Assignment Groups</a></div>
+      <p>Which sport groups enquiries are routed to, and how the groups are managed.</p>
+    </div></div>
+    <div class="card"><div class="tip-card">
+      <div class="head">&#128197; <a href="https://robshammond-dot.github.io/Edusport-MicrosoftBookings/">Consultation Bookings Guide</a></div>
+      <p>How clients book 30-minute consultation calls through Microsoft Bookings, and how consultants set their availability.</p>
+    </div></div>
+  </div>
+  <a class="back-to-top" href="#top">&uarr; Back to top</a>
+</section>
+
+</div>
+
+<footer>
+  <span class="brand">Edusport Travel</span> &middot; Website to Booking &middot; Internal Use Only &middot; Updated December 2026
+</footer>
+
+</div>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
 <title>Website to Booking &ndash; Edusport Travel</title>
 <style>
 :root{
